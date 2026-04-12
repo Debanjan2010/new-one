@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula Music - Premium Streaming</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/glassmorphism.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#121212">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <span class="loading-text">NEBULA MUSIC</span>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal auth-modal">
+        <div class="modal-content glass-panel">
+            <h2>Connect to Spotify</h2>
+            <p>Sign in to access millions of songs and your personal library</p>
+            <button id="spotify-login" class="btn-primary">
+                <i class="fab fa-spotify"></i> Connect with Spotify
+            </button>
+            <button id="guest-mode" class="btn-secondary">Continue as Guest</button>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-music"></i>
+                    <span>Nebula</span>
+                </div>
+                <button id="close-sidebar" class="mobile-only"><i class="fas fa-times"></i></button>
+            </div>
+
+            <nav class="nav-section">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-view="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </li>
+                    <li class="nav-item" data-view="search">
+                        <i class="fas fa-search"></i>
+                        <span>Search</span>
+                    </li>
+                    <li class="nav-item" data-view="library">
+                        <i class="fas fa-book"></i>
+                        <span>Your Library</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="playlists-section">
+                <div class="section-header">
+                    <h3>Playlists</h3>
+                    <button id="create-playlist" class="btn-icon"><i class="fas fa-plus"></i></button>
+                </div>
+                <ul id="playlists-list" class="playlists-list">
+                    <!-- Dynamic playlists -->
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="install-app" class="btn-install">
+                    <i class="fas fa-download"></i> Install App
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar glass-panel">
+                <div class="top-bar-left">
+                    <button id="toggle-sidebar" class="btn-icon mobile-only">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="navigation-arrows">
+                        <button id="back-btn" class="btn-icon"><i class="fas fa-chevron-left"></i></button>
+                        <button id="forward-btn" class="btn-icon"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="search-container" id="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search for songs, artists, or albums..." autocomplete="off">
+                    <button id="voice-search" class="btn-icon voice-btn"><i class="fas fa-microphone"></i></button>
+                    <div id="search-suggestions" class="search-suggestions glass-panel hidden"></div>
+                </div>
+
+                <div class="top-bar-right">
+                    <button id="theme-toggle" class="btn-icon">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="settings-btn" class="btn-icon">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <div class="user-menu">
+                        <img id="user-avatar" src="https://via.placeholder.com/32" alt="User" class="avatar">
+                        <div id="user-dropdown" class="dropdown hidden">
+                            <a href="#" data-view="profile">Profile</a>
+                            <a href="#" data-view="settings">Settings</a>
+                            <hr>
+                            <a href="#" id="logout">Log out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Views -->
+            <div class="content-wrapper" id="content-wrapper">
+                <!-- Home View -->
+                <div id="home-view" class="view active">
+                    <div class="hero-section glass-panel" id="hero-section">
+                        <div class="hero-content">
+                            <span class="hero-label">Featured</span>
+                            <h1 class="hero-title">Discover New Music</h1>
+                            <p class="hero-description">Explore the latest hits and timeless classics curated just for you.</p>
+                            <div class="hero-actions">
+                                <button class="btn-play-large" id="hero-play">
+                                    <i class="fas fa-play"></i> Play Now
+                                </button>
+                                <button class="btn-save" id="hero-save">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-image-container">
+                            <img id="hero-image" src="" alt="Featured" class="hero-image">
+                        </div>
+                    </div>
+
+                    <section class="section">
+                        <h2 class="section-title">Recently Played</h2>
+                        <div id="recently-played" class="grid-container">
+                            <!-- Dynamic content -->
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title">Made For You</h2>
+                        <div id="made-for-you" class="grid-container">
+                            <!-- Dynamic content -->
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title">Trending Now</h2>
+                        <div id="trending" class="grid-container">
+                            <!-- Dynamic content -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Search View -->
+                <div id="search-view" class="view">
+                    <div class="search-header">
+                        <h1>Search Results</h1>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">All</button>
+                            <button class="filter-tab" data-filter="tracks">Songs</button>
+                            <button class="filter-tab" data-filter="artists">Artists</button>
+                            <button class="filter-tab" data-filter="albums">Albums</button>
+                            <button class="filter-tab" data-filter="playlists">Playlists</button>
+                        </div>
+                    </div>
+                    <div id="search-results" class="search-results">
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <p>Start typing to search for music</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Library View -->
+                <div id="library-view" class="view">
+                    <div class="library-header">
+                        <h1>Your Library</h1>
+                        <div class="library-tabs">
+                            <button class="library-tab active" data-tab="playlists">Playlists</button>
+                            <button class="library-tab" data-tab="artists">Artists</button>
+                            <button class="library-tab" data-tab="albums">Albums</button>
+                            <button class="library-tab" data-tab="liked">Liked Songs</button>
+                        </div>
+                    </div>
+                    <div id="library-content" class="library-content">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <!-- Playlist/Album View -->
+                <div id="playlist-view" class="view">
+                    <div class="playlist-header glass-panel" id="playlist-header">
+                        <img id="playlist-cover" src="" alt="Cover" class="playlist-cover">
+                        <div class="playlist-info">
+                            <span class="playlist-type">Playlist</span>
+                            <h1 id="playlist-title" class="playlist-title">Loading...</h1>
+                            <p id="playlist-description" class="playlist-description"></p>
+                            <div class="playlist-meta">
+                                <img id="playlist-owner-img" src="" class="owner-avatar">
+                                <span id="playlist-owner">Nebula</span>
+                                <span class="dot">•</span>
+                                <span id="playlist-likes">0 likes</span>
+                                <span class="dot">•</span>
+                                <span id="playlist-songs">0 songs</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="playlist-actions">
+                        <button id="playlist-play-btn" class="btn-play-large">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button id="playlist-like-btn" class="btn-icon-large">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button id="playlist-options" class="btn-icon-large">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                    </div>
+                    <div id="playlist-tracks" class="tracks-list">
+                        <!-- Dynamic tracks -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Player Bar -->
+        <footer class="player-bar glass-panel" id="player-bar">
+            <div class="player-left">
+                <div class="now-playing">
+                    <img id="now-playing-img" src="https://via.placeholder.com/56" alt="Album Art" class="now-playing-img">
+                    <div class="track-info">
+                        <div id="track-name" class="track-name">Select a song</div>
+                        <div id="artist-name" class="artist-name">Start playing</div>
+                    </div>
+                    <button id="like-track" class="btn-icon like-btn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="player-center">
+                <div class="player-controls">
+                    <button id="shuffle-btn" class="btn-icon control-btn" title="Shuffle">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button id="prev-btn" class="btn-icon control-btn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button id="play-pause-btn" class="btn-play">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button id="next-btn" class="btn-icon control-btn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button id="repeat-btn" class="btn-icon control-btn" title="Repeat">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                <div class="progress-container">
+                    <span id="current-time" class="time">0:00</span>
+                    <div class="progress-wrapper">
+                        <div class="progress-bar-bg">
+                            <div id="progress-bar" class="progress-bar"></div>
+                        </div>
+                        <input type="range" id="seek-slider" min="0" max="100" value="0" class="seek-slider">
+                    </div>
+                    <span id="total-time" class="time">0:00</span>
+                </div>
+            </div>
+
+            <div class="player-right">
+                <button id="lyrics-btn" class="btn-icon" title="Lyrics">
+                    <i class="fas fa-align-left"></i>
+                </button>
+                <button id="queue-btn" class="btn-icon" title="Queue">
+                    <i class="fas fa-list"></i>
+                </button>
+                <button id="devices-btn" class="btn-icon" title="Connect to a device">
+                    <i class="fas fa-desktop"></i>
+                </button>
+                <div class="volume-container">
+                    <button id="mute-btn" class="btn-icon">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <div class="volume-wrapper">
+                        <div class="volume-bar-bg">
+                            <div id="volume-bar" class="volume-bar"></div>
+                        </div>
+                        <input type="range" id="volume-slider" min="0" max="100" value="80" class="volume-slider">
+                    </div>
+                </div>
+                <button id="effects-btn" class="btn-icon" title="Audio Effects">
+                    <i class="fas fa-sliders-h"></i>
+                </button>
+            </div>
+        </footer>
+
+        <!-- Audio Effects Panel -->
+        <div id="effects-panel" class="effects-panel glass-panel hidden">
+            <div class="effects-header">
+                <h3>Audio Effects</h3>
+                <button id="close-effects" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="effects-tabs">
+                <button class="effect-tab active" data-effect="equalizer">Equalizer</button>
+                <button class="effect-tab" data-effect="enhance">Enhance</button>
+                <button class="effect-tab" data-effect="speed">Speed</button>
+            </div>
+
+            <div class="effects-content">
+                <div id="equalizer-panel" class="effect-panel active">
+                    <div class="equalizer">
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="60">
+                            <label>60Hz</label>
+                        </div>
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="170">
+                            <label>170Hz</label>
+                        </div>
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="310">
+                            <label>310Hz</label>
+                        </div>
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="600">
+                            <label>600Hz</label>
+                        </div>
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="1000">
+                            <label>1kHz</label>
+                        </div>
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="3000">
+                            <label>3kHz</label>
+                        </div>
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="6000">
+                            <label>6kHz</label>
+                        </div>
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="12000">
+                            <label>12kHz</label>
+                        </div>
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="14000">
+                            <label>14kHz</label>
+                        </div>
+                        <div class="eq-band">
+                            <input type="range" min="-12" max="12" value="0" class="eq-slider vertical" data-freq="16000">
+                            <label>16kHz</label>
+                        </div>
+                    </div>
+                    <div class="eq-presets">
+                        <button class="eq-preset" data-preset="flat">Flat</button>
+                        <button class="eq-preset" data-preset="bass">Bass Boost</button>
+                        <button class="eq-preset" data-preset="vocal">Vocal Boost</button>
+                        <button class="eq-preset" data-preset="treble">Treble Boost</button>
+                    </div>
+                </div>
+
+                <div id="enhance-panel" class="effect-panel">
+                    <div class="effect-control">
+                        <label>Bass Boost</label>
+                        <input type="range" id="bass-boost" min="0" max="100" value="0">
+                    </div>
+                    <div class="effect-control">
+                        <label>Reverb</label>
+                        <input type="range" id="reverb" min="0" max="100" value="0">
+                    </div>
+                    <div class="effect-control">
+                        <label>3D Audio</label>
+                        <input type="range" id="spatial" min="0" max="100" value="0">
+                    </div>
+                    <div class="effect-control">
+                        <label>Crossfade (sec)</label>
+                        <input type="range" id="crossfade" min="0" max="12" value="0">
+                    </div>
+                </div>
+
+                <div id="speed-panel" class="effect-panel">
+                    <div class="speed-control">
+                        <label>Playback Speed</label>
+                        <div class="speed-buttons">
+                            <button class="speed-btn" data-speed="0.5">0.5x</button>
+                            <button class="speed-btn" data-speed="0.75">0.75x</button>
+                            <button class="speed-btn active" data-speed="1">1x</button>
+                            <button class="speed-btn" data-speed="1.25">1.25x</button>
+                            <button class="speed-btn" data-speed="1.5">1.5x</button>
+                            <button class="speed-btn" data-speed="2">2x</button>
+                        </div>
+                    </div>
+                    <div class="pitch-control">
+                        <label>Preserve Pitch</label>
+                        <input type="checkbox" id="preserve-pitch" checked>
+                    </div>
+                </div>
+            </div>
+
+            <canvas id="visualizer" class="visualizer"></canvas>
+        </div>
+
+        <!-- Queue Panel -->
+        <div id="queue-panel" class="queue-panel glass-panel hidden">
+            <div class="queue-header">
+                <h3>Queue</h3>
+                <button id="clear-queue" class="btn-text">Clear</button>
+                <button id="close-queue" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="queue-list" class="queue-list">
+                <div class="now-playing-queue">
+                    <h4>Now Playing</h4>
+                    <div id="current-queue-item"></div>
+                </div>
+                <div class="up-next">
+                    <h4>Up Next</h4>
+                    <div id="up-next-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lyrics Panel -->
+        <div id="lyrics-panel" class="lyrics-panel glass-panel hidden">
+            <div class="lyrics-header">
+                <h3>Lyrics</h3>
+                <button id="close-lyrics" class="btn-icon"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="lyrics-content" class="lyrics-content">
+                <p class="lyrics-placeholder">Lyrics will appear here when available</p>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <!-- YouTube Iframe API -->
+    <div id="youtube-player" style="display: none;"></div>
+    <script src="https://www.youtube.com/iframe_api"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/spotify-api.js"></script>
+    <script src="js/audio-effects.js"></script>
+    <script src="js/visualizer.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Register Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+    </script>
+</body>
+</html>
