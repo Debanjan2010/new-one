@@ -84,7 +84,7 @@ class AudioVisualizer {
     drawCircularVisualizer() {
         const centerX = this.canvas.width / 2;
         const centerY = this.canvas.height / 2;
-        const radius = Math.min(centerX, centerY) - 20;
+        const radius = Math.max(0, Math.min(centerX, centerY) - 20);
         
         this.ctx.beginPath();
         this.ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
